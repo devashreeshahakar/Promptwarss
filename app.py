@@ -109,4 +109,13 @@ def plan(ev: Event):
             log.append({"agent": "Workhorse", "msg": f"Fixing {len(issues)} issue(s)."})
             p = agent(WORKHORSE, {"event": event, "tasks": tasks, "previous_plan": p, "feedback": issues})
         else:
-            log.append({"agent": "Dev
+            
+            log.append({"agent": "Devil's Advocate", "msg": "Max rounds reached. Showing best version."})
+        return {"plan": p, "log": log}
+    except Exception as e:
+        return {"error": str(e), "log": log}
+
+
+@app.get("/", response_class=HTMLResponse)
+def home():
+    return PAGE
